@@ -1,3 +1,5 @@
+import os
+
 import requests
 import re
 import sys
@@ -10,14 +12,21 @@ def main():
     try:
         sys.stdout.reconfigure(encoding='utf-8')
     except AttributeError:
-        pass  
+        pass
 
 
     url = 'https://fund.eastmoney.com/data/rankhandler.aspx?op=ph&dt=kf&ft=all&rs=&gs=0&sc=1nzf&st=desc&sd=2023-11-27&ed=2024-11-27&qdii=&tabSubtype=,,,,,&pi=1&pn=50&dx=1&v=0.6714046315345714'
 
+    # 从环境变量读取 Cookie，不要把真实 Cookie 提交到仓库
+    # 设置方法（Windows PowerShell）: $env:EASTMONEY_COOKIE="你的cookie"
+    cookie = os.getenv('EASTMONEY_COOKIE', '')
+    if not cookie:
+        print("请先设置环境变量 EASTMONEY_COOKIE（浏览器 F12 复制天天基金网的 Cookie）")
+        return
+
     headers = {
         'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',
-        'cookie': 'qgqp_b_id=21ae41f99fecb474bee6e30b4530066c; st_si=25763365055282; st_asi=delete; ASP.NET_SessionId=xl3dc42fk2zkk44sxgkvit2s; websitepoptg_api_time=1732672471290; _adsame_fullscreen_14694=1; fund_registerAd_1=1; st_pvi=43079868354789; st_sp=2024-11-25%2010%3A19%3A12; st_inirUrl=https%3A%2F%2Fcn.bing.com%2F; st_sn=7; st_psi=2024112709544783-112200312936-9175803359',
+        'cookie': cookie,
         'referer': 'https://fund.eastmoney.com/data/fundranking.html'
     }
 
